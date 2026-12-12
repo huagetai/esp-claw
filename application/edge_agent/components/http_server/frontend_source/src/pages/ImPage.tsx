@@ -180,14 +180,6 @@ const WechatConfig: Component<WechatConfigProps> = (props) => {
             value={props.form.wechat_account_id}
             onInput={(e) => props.setForm('wechat_account_id', e.currentTarget.value)}
           />
-          <div class="flex items-start pt-1">
-            <Switch
-              checked={props.form.wechat_send_stage === 'true'}
-              onChange={(checked) => props.setForm('wechat_send_stage', String(checked))}
-              label={t('wechatSendStage') as string}
-              hint={t('wechatSendStageHint') as string}
-            />
-          </div>
           <TextInput
             label={t('wechatBaseUrl')}
             placeholder={t('wechatBaseUrlPlaceholder') as string}
@@ -200,6 +192,14 @@ const WechatConfig: Component<WechatConfigProps> = (props) => {
             value={props.form.wechat_cdn_base_url}
             readOnly
           />
+          <div class="flex items-start pt-1">
+            <Switch
+              checked={props.form.wechat_send_stage === 'true'}
+              onChange={(checked) => props.setForm('wechat_send_stage', String(checked))}
+              label={t('wechatSendStage') as string}
+              hint={t('wechatSendStageHint') as string}
+            />
+          </div>
         </div>
       </Show>
     </div>
