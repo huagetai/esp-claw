@@ -34,6 +34,7 @@ export type AppConfig = {
   wechat_base_url: string;
   wechat_cdn_base_url: string;
   wechat_account_id: string;
+  wechat_send_stage: string;
   search_brave_key: string;
   search_provider: string;
   search_bocha_key: string;
@@ -78,6 +79,7 @@ export const GROUP_FIELDS: Record<ConfigGroup, (keyof AppConfig)[]> = {
     'wechat_base_url',
     'wechat_cdn_base_url',
     'wechat_account_id',
+    'wechat_send_stage',
   ],
   search: [
     'search_provider',

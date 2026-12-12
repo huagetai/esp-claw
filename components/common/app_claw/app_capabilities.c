@@ -552,6 +552,8 @@ static esp_err_t app_cap_prepare_im_wechat(const app_claw_config_t *config,
                                 .base_url = config->wechat_base_url,
                                 .cdn_base_url = config->wechat_cdn_base_url,
                                 .account_id = config->wechat_account_id,
+                                .send_stage = strcmp(config->wechat_send_stage, "true") == 0 ||
+                                              strcmp(config->wechat_send_stage, "1") == 0,
                             }),
                             TAG, "Failed to set WeChat client config");
     }

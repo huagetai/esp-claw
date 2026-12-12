@@ -17,6 +17,7 @@ import { createConfigTab } from '../state/configTab';
 import { TabShell } from '../components/layout/TabShell';
 import { PageHeader } from '../components/ui/PageHeader';
 import { TextInput, SelectInput } from '../components/ui/FormField';
+import { Switch } from '../components/ui/Switch';
 import { SavePanel } from '../components/ui/SavePanel';
 import { Button } from '../components/ui/Button';
 import { Banner } from '../components/ui/Banner';
@@ -29,6 +30,7 @@ type ImForm = {
   wechat_base_url: string;
   wechat_cdn_base_url: string;
   wechat_account_id: string;
+  wechat_send_stage: string;
   qq_app_id: string;
   qq_app_secret: string;
   qq_msg_type: string;
@@ -178,6 +180,14 @@ const WechatConfig: Component<WechatConfigProps> = (props) => {
             value={props.form.wechat_account_id}
             onInput={(e) => props.setForm('wechat_account_id', e.currentTarget.value)}
           />
+          <div class="flex items-start pt-1">
+            <Switch
+              checked={props.form.wechat_send_stage === 'true'}
+              onChange={(checked) => props.setForm('wechat_send_stage', String(checked))}
+              label={t('wechatSendStage') as string}
+              hint={t('wechatSendStageHint') as string}
+            />
+          </div>
           <TextInput
             label={t('wechatBaseUrl')}
             placeholder={t('wechatBaseUrlPlaceholder') as string}
@@ -347,6 +357,7 @@ export const ImPage: Component<{ onRestartRequest: () => void }> = (props) => {
       wechat_base_url: config.wechat_base_url ?? '',
       wechat_cdn_base_url: config.wechat_cdn_base_url ?? '',
       wechat_account_id: config.wechat_account_id ?? '',
+      wechat_send_stage: config.wechat_send_stage ?? 'false',
       qq_app_id: config.qq_app_id ?? '',
       qq_app_secret: config.qq_app_secret ?? '',
       qq_msg_type: config.qq_msg_type ?? '0',
@@ -359,6 +370,7 @@ export const ImPage: Component<{ onRestartRequest: () => void }> = (props) => {
       wechat_base_url: form.wechat_base_url.trim(),
       wechat_cdn_base_url: form.wechat_cdn_base_url.trim(),
       wechat_account_id: form.wechat_account_id.trim(),
+      wechat_send_stage: form.wechat_send_stage,
       qq_app_id: form.qq_app_id.trim(),
       qq_app_secret: form.qq_app_secret,
       qq_msg_type: form.qq_msg_type,
@@ -384,6 +396,7 @@ export const ImPage: Component<{ onRestartRequest: () => void }> = (props) => {
     void tab.form.wechat_base_url;
     void tab.form.wechat_cdn_base_url;
     void tab.form.wechat_account_id;
+    void tab.form.wechat_send_stage;
     void tab.form.qq_app_id;
     void tab.form.qq_app_secret;
     void tab.form.qq_msg_type;

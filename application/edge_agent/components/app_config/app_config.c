@@ -54,6 +54,7 @@ typedef struct {
 #define APP_DEFAULT_WECHAT_BASE_URL          "https://ilinkai.weixin.qq.com"
 #define APP_DEFAULT_WECHAT_CDN_BASE_URL      "https://novac2c.cdn.weixin.qq.com/c2c"
 #define APP_DEFAULT_WECHAT_ACCOUNT_ID        "default"
+#define APP_DEFAULT_WECHAT_SEND_STAGE        "false"
 #define APP_DEFAULT_SEARCH_BRAVE_KEY         ""
 #define APP_DEFAULT_SEARCH_PROVIDER          "tavily"
 #define APP_DEFAULT_SEARCH_BOCHA_KEY         ""
@@ -93,6 +94,7 @@ static const app_config_field_t s_fields[] = {
     APP_CONFIG_FIELD(wechat_base_url, "wechat_base_url", APP_DEFAULT_WECHAT_BASE_URL),
     APP_CONFIG_FIELD(wechat_cdn_base_url, "wechat_cdn_url", APP_DEFAULT_WECHAT_CDN_BASE_URL),
     APP_CONFIG_FIELD(wechat_account_id, "wechat_acct_id", APP_DEFAULT_WECHAT_ACCOUNT_ID),
+    APP_CONFIG_FIELD(wechat_send_stage, "wechat_send_stg", APP_DEFAULT_WECHAT_SEND_STAGE),
     APP_CONFIG_FIELD(search_brave_key, "brave_key", APP_DEFAULT_SEARCH_BRAVE_KEY),
     APP_CONFIG_FIELD(search_provider, "search_provider", APP_DEFAULT_SEARCH_PROVIDER),
     APP_CONFIG_FIELD(search_bocha_key, "bocha_key", APP_DEFAULT_SEARCH_BOCHA_KEY),
@@ -351,6 +353,7 @@ void app_config_to_claw(const app_config_t *config, app_claw_config_t *out)
     strlcpy(out->wechat_base_url, config->wechat_base_url, sizeof(out->wechat_base_url));
     strlcpy(out->wechat_cdn_base_url, config->wechat_cdn_base_url, sizeof(out->wechat_cdn_base_url));
     strlcpy(out->wechat_account_id, config->wechat_account_id, sizeof(out->wechat_account_id));
+    strlcpy(out->wechat_send_stage, config->wechat_send_stage, sizeof(out->wechat_send_stage));
     strlcpy(out->search_brave_key, config->search_brave_key, sizeof(out->search_brave_key));
     strlcpy(out->search_provider, config->search_provider, sizeof(out->search_provider));
     strlcpy(out->search_bocha_key, config->search_bocha_key, sizeof(out->search_bocha_key));

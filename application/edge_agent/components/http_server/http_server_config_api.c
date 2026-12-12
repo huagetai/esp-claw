@@ -67,6 +67,7 @@ static const config_field_def_t CONFIG_FIELDS[] = {
     CONFIG_FIELD("im",           wechat_base_url),
     CONFIG_FIELD("im",           wechat_cdn_base_url),
     CONFIG_FIELD("im",           wechat_account_id),
+    CONFIG_FIELD("im",           wechat_send_stage),
 
     CONFIG_FIELD("search",       search_brave_key),
     CONFIG_FIELD("search",       search_provider),
@@ -451,13 +452,14 @@ static esp_err_t config_post_handler(httpd_req_t *req)
         }
         if ((strcmp(field->name, "llm_supports_tools") == 0 ||
                 strcmp(field->name, "llm_supports_vision") == 0 ||
-                strcmp(field->name, "llm_image_remote_url_only") == 0) &&
+                strcmp(field->name, "llm_image_remote_url_only") == 0 ||
+                strcmp(field->name, "wechat_send_stage") == 0) &&
                 !is_boolean_string(item->valuestring)) {
             cJSON_Delete(root);
             free(config);
             return httpd_resp_send_err(req,
                                        HTTPD_400_BAD_REQUEST,
-                                       "LLM boolean fields must be true/false");
+                                       "Boolean fields must be true/false");
         }
         if (strcmp(field->name, "llm_reasoning_effort") == 0 &&
                 !is_reasoning_effort(item->valuestring)) {

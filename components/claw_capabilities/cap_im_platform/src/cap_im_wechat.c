@@ -119,6 +119,7 @@ typedef struct {
     char attachment_root_dir[CAP_IM_WECHAT_PATH_BUF_SIZE];
     size_t max_inbound_file_bytes;
     bool enable_inbound_attachments;
+    bool send_stage;
     bool configured;
     bool stop_requested;
     int poll_timeout_ms;
@@ -426,6 +427,11 @@ static cap_im_wechat_stage_send_mode_t cap_im_wechat_stage_send_mode_for_event(c
         return CAP_IM_WECHAT_STAGE_SEND_ORIGINAL;
     }
 
+    if (event_type && strcmp(event_type, "agent_stage") == 0 && !s_wechat.send_stage) {
+        cap_im_wechat_unlock();
+        return CAP_IM_WECHAT_STAGE_SKIP;
+    }
+
     entry = cap_im_wechat_stage_entry_find_or_create(chat_id);
     if (!entry) {
         cap_im_wechat_unlock();
@@ -446,7 +452,7 @@ static cap_im_wechat_stage_send_mode_t cap_im_wechat_stage_send_mode_for_event(c
         }
         cap_im_wechat_unlock();
         return CAP_IM_WECHAT_STAGE_SKIP;
-    } else {
+    } else if (event_type && strcmp(event_type, "out_message") == 0) {
         entry->consecutive_stage_count = 0;
     }
 
@@ -2109,9 +2115,8 @@ static esp_err_t cap_im_wechat_send_message_execute(const char *input_json,
     stage_mode = cap_im_wechat_stage_send_mode_for_event(chat_id, event_type);
     if (stage_mode == CAP_IM_WECHAT_STAGE_SKIP) {
         ESP_LOGI(TAG,
-                 "skip agent_stage text for chat=%s after %d consecutive stage messages",
-                 chat_id,
-                 CAP_IM_WECHAT_STAGE_LIMIT);
+                 "skip agent_stage text for chat=%s (stage messages disabled or limit reached)",
+                 chat_id);
         cJSON_Delete(root);
         strlcpy(output, "{\"ok\":true,\"skipped\":true}", output_size);
         return ESP_OK;
@@ -2323,6 +2328,7 @@ esp_err_t cap_im_wechat_set_client_config(const cap_im_wechat_client_config_t *c
     strlcpy(s_wechat.route_tag,
             (config->route_tag && config->route_tag[0]) ? config->route_tag : "",
             sizeof(s_wechat.route_tag));
+    s_wechat.send_stage = config->send_stage;
     s_wechat.configured = s_wechat.token[0] && s_wechat.base_url[0];
     return ESP_OK;
 }

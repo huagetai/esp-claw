@@ -49,6 +49,7 @@ typedef struct {
     char wechat_base_url[APP_CONFIG_STR_LEN];
     char wechat_cdn_base_url[APP_CONFIG_STR_LEN];
     char wechat_account_id[32];
+    char wechat_send_stage[8];
     char search_provider[16];
     char search_bocha_key[APP_CONFIG_STR_LEN];
     char search_brave_key[APP_CONFIG_STR_LEN];
