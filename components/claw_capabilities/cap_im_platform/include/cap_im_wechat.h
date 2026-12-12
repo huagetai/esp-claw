@@ -23,6 +23,7 @@ typedef struct {
     const char *app_id;
     const char *client_version;
     const char *route_tag;
+    bool send_stage;
 } cap_im_wechat_client_config_t;
 
 typedef struct {

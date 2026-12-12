@@ -218,6 +218,9 @@ export const en = {
   wechatCdnBaseUrlPlaceholder: 'https://novac2c.cdn.weixin.qq.com/c2c',
   wechatAccountId: 'WeChat Account ID',
   wechatAccountIdPlaceholder: 'default',
+  wechatSendStage: 'Send progress (stage) messages',
+  wechatSendStageHint:
+    'Each user message allows about 10 outbound messages. Keep off to reserve them for the final answer.',
   wechatLoginGenerate: 'Generate QR',
   wechatLoginCancel: 'Cancel',
   wechatLoginStatus: 'Status: idle',

@@ -214,6 +214,8 @@ export const zhCn: Dict = {
   wechatCdnBaseUrlPlaceholder: 'https://novac2c.cdn.weixin.qq.com/c2c',
   wechatAccountId: '微信账号 ID',
   wechatAccountIdPlaceholder: '默认',
+  wechatSendStage: '发送过程（stage）消息',
+  wechatSendStageHint: '每条用户消息最多约 10 条出站，建议关闭以保留最终答案的配额。',
   wechatLoginGenerate: '生成二维码',
   wechatLoginCancel: '取消',
   wechatLoginStatus: '状态：空闲',
